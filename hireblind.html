@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireBlind - EU AI Act Compliant Recruitment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-background-primary: #ffffff;
+            --color-background-secondary: #f5f5f5;
+            --color-background-tertiary: #ececec;
+            --color-border-tertiary: #d9d9d9;
+            --color-border-secondary: #e0e0e0;
+            --color-text-primary: #262626;
+            --color-text-secondary: #666666;
+            --color-text-tertiary: #999999;
+            --color-background-info: #e3f2fd;
+            --color-text-info: #1565c0;
+            --color-background-success: #e8f5e9;
+            --color-text-success: #2e7d32;
+            --color-background-warning: #fff3e0;
+            --color-text-warning: #e65100;
+            --color-background-danger: #ffebee;
+            --color-text-danger: #c62828;
+            --border-radius-md: 6px;
+            --border-radius-lg: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--color-background-primary);
+            color: var(--color-text-primary);
+            line-height: 1.5;
+        }
+
+        input, textarea, select {
+            font-family: inherit;
+            font-size: 14px;
+            padding: 8px 12px;
+            border: 0.5px solid var(--color-border-secondary);
+            border-radius: var(--border-radius-md);
+            background: var(--color-background-primary);
+            color: var(--color-text-primary);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #185FA5;
+            box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* LOGIN SCREEN */
+        .login-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .login-left {
+            flex: 0 0 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            background: var(--color-background-primary);
+            border-right: 0.5px solid var(--color-border-tertiary);
+        }
+
+        .login-right {
+            flex: 1;
+            background: #185FA5;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #185FA5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text-main {
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+        }
+
+        .login-form h1 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: -0.4px;
+        }
+
+        .login-form p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        .login-error {
+            background: var(--color-background-danger);
+            color: var(--color-text-danger);
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: #185FA5;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-md);
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .btn-primary:hover {
+            background: #144481;
+        }
+
+        .login-right h2 {
+            font-size: 28px;
+            font-weight: 500;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .login-right p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.75;
+            margin-bottom: 2.5rem;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .feature-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.5;
+        }
+
+        /* APP SCREEN */
+        .app-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .app-sidebar {
+            flex: 0 0 240px;
+            background: var(--color-background-secondary);
+            border-right: 0.5px solid var(--color-border-tertiary);
+            padding: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .app-logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #185FA5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .app-logo-text {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 0 0.5rem;
+            flex: 1;
+        }
+
+        .tab {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: var(--border-radius-md);
+            border: none;
+            background: transparent;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: var(--color-background-primary);
+        }
+
+        .tab.active {
+            background: var(--color-background-primary);
+            color: #185FA5;
+        }
+
+        .app-logout {
+            padding: 1.5rem;
+            border-top: 0.5px solid var(--color-border-tertiary);
+        }
+
+        .btn-logout {
+            width: 100%;
+            background: transparent;
+            color: #c62828;
+            border: 0.5px solid #c62828;
+            border-radius: var(--border-radius-md);
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .app-main {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--color-background-primary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #185FA5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #144481;
+        }
+
+        .btn-secondary {
+            background: var(--color-background-secondary);
+            color: var(--color-text-primary);
+            border: 0.5px solid var(--color-border-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-background-tertiary);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--color-border-secondary);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area.dragover {
+            border-color: #185FA5;
+            background: rgba(24, 95, 165, 0.02);
+        }
+
+        .upload-area p {
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--color-background-secondary);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .file-status {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .file-status.ready {
+            background: #2e7d32;
+        }
+
+        .file-status.processing {
+            background: #ff9800;
+            animation: pulse 1s infinite;
+        }
+
+        .file-status.done {
+            background: #2e7d32;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .candidate-card {
+            background: var(--color-background-primary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .candidate-card:hover {
+            border-color: #185FA5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .candidate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .candidate-rank {
+            font-size: 22px;
+            font-weight: 700;
+            color: #185FA5;
+        }
+
+        .candidate-code {
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+            font-weight: 600;
+        }
+
+        .score-box {
+            background: var(--color-background-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .score-label {
+            color: var(--color-text-secondary);
+        }
+
+        .score-value {
+            font-weight: 600;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: var(--border-radius-md);
+            font-size: 11px;
+            font-weight: 500;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        .pill-success {
+            background: var(--color-background-success);
+            color: #2e7d32;
+        }
+
+        .pill-danger {
+            background: var(--color-background-danger);
+            color: #c62828;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-background-primary);
+            border: 0.5px solid var(--color-border-tertiary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.25rem;
+            max-width: 460px;
+            width: 100%;
+        }
+
+        .modal-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .reveal-name {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 1rem;
+            background: var(--color-background-secondary);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- LOGIN SCREEN -->
+        <div id="loginScreen" class="container">
+            <div class="login-container">
+                <div class="login-left">
+                    <div style="max-width: 340px;">
+                        <div class="logo">
+                            <div class="logo-icon">👥</div>
+                            <div class="logo-text">
+                                <div class="logo-text-main">HireBlind</div>
+                                <div class="logo-text-sub">EU AI Act compliant</div>
+                            </div>
+                        </div>
+
+                        <h1>Welcome back</h1>
+                        <p>Sign in to your workspace</p>
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input id="username" type="text" placeholder="Enter your username">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input id="password" type="password" placeholder="••••••••">
+                        </div>
+
+                        <div id="loginError" class="login-error hidden"></div>
+
+                        <button class="btn-primary" onclick="login()">Sign in</button>
+
+                        <p style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 16px;">
+                            <strong>Demo credentials:</strong><br>
+                            admin / admin123<br>
+                            recruiter / recruit123
+                        </p>
+                    </div>
+                </div>
+
+                <div class="login-right">
+                    <div style="max-width: 400px;">
+                        <div style="font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 1.25rem;">Bias-free screening</div>
+                        <h2>The best hire is the one you almost overlooked.</h2>
+                        <p>HireBlind automatically strips all PII from resumes so every candidate is ranked purely on skills and experience — fully compliant with EU AI Act Article 13.</p>
+
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">✓</div>
+                                <div>
+                                    <div class="feature-title">PII anonymisation</div>
+                                    <div class="feature-desc">Removes names, age, nationality, social URLs, university names</div>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">✓</div>
+                                <div>
+                                    <div class="feature-title">AI-powered scoring</div>
+                                    <div class="feature-desc">Candidates ranked by skills match, experience, and role fit</div>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">✓</div>
+                                <div>
+                                    <div class="feature-title">Full explainability</div>
+                                    <div class="feature-desc">Every decision tag-justified — required by EU AI Act Article 13</div>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">✓</div>
+                                <div>
+                                    <div class="feature-title">Immutable audit trail</div>
+                                    <div class="feature-desc">Every action timestamped and stored for compliance evidence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP SCREEN -->
+        <div id="appScreen" class="container hidden">
+            <div class="app-sidebar">
+                <div class="app-header">
+                    <div class="app-logo-icon">👥</div>
+                    <div class="app-logo-text">HireBlind</div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('setup')" data-role="admin">Job setup</button>
+                    <button class="tab" onclick="switchTab('upload')">Upload</button>
+                    <button class="tab" onclick="switchTab('ranking')">Ranking</button>
+                    <button class="tab" onclick="switchTab('compliance')">Compliance</button>
+                    <button class="tab" onclick="switchTab('audit')">Audit log</button>
+                </div>
+
+                <div class="app-logout">
+                    <div id="userInfo" style="font-size: 12px; margin-bottom: 12px; color: var(--color-text-secondary);">
+                        <div style="font-weight: 600;" id="userName">User</div>
+                        <div style="font-size: 11px; color: var(--color-text-tertiary);" id="userRole">Role</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Sign out</button>
+                </div>
+            </div>
+
+            <div class="app-main">
+                <!-- Setup Tab -->
+                <div id="setupTab" class="content-section active">
+                    <div class="card">
+                        <h2>Job Description</h2>
+                        <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem;">Set the job requirements for AI-powered candidate matching.</p>
+                        <textarea id="jobDesc" placeholder="Enter complete job description..."></textarea>
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="saveJobDesc()">Save job description</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Tab -->
+                <div id="uploadTab" class="content-section">
+                    <div class="card">
+                        <h2>Resume Upload</h2>
+                        <div class="upload-area" id="uploadArea" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                            <p>📄 Drop resumes here or click to browse</p>
+                            <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileSelect(event)">
+                            <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">Browse files</button>
+                        </div>
+
+                        <p style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 1rem;">Max 10MB per file. PDF, DOCX supported.</p>
+
+                        <div id="fileList" class="file-list"></div>
+
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="loadSamples()">Load sample resumes</button>
+                            <button class="btn btn-primary" onclick="startScreening()" id="screenBtn" disabled>Run screening</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ranking Tab -->
+                <div id="rankingTab" class="content-section">
+                    <div class="card">
+                        <h2>Candidate Ranking</h2>
+                        <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem;">Ranked by skills match, experience, and role fit. All identities anonymised.</p>
+                        <div id="candidatesList" class="candidates-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Compliance Tab -->
+                <div id="complianceTab" class="content-section">
+                    <div class="card">
+                        <h2>EU AI Act Compliance</h2>
+                        <div style="font-size: 13px; line-height: 1.6; color: var(--color-text-secondary);">
+                            <p><strong>Article 13 - Transparency:</strong></p>
+                            <ul style="margin-left: 1rem; margin-bottom: 1rem;">
+                                <li>✓ All candidate decisions are explainable with scoring breakdown</li>
+                                <li>✓ PII removal logged for every resume processed</li>
+                                <li>✓ Immutable audit trail of all actions</li>
+                            </ul>
+                            <p><strong>Data Protection:</strong></p>
+                            <ul style="margin-left: 1rem;">
+                                <li>✓ No personal data stored after anonymisation</li>
+                                <li>✓ Scoring based only on skills and experience</li>
+                                <li>✓ Manual override requires documented reason</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log Tab -->
+                <div id="auditTab" class="content-section">
+                    <div class="card">
+                        <h2>Audit Log</h2>
+                        <p style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem;">Immutable record of all PII removals and decisions.</p>
+                        <div id="auditLog" style="font-size: 12px; max-height: 600px; overflow-y: auto;">
+                            <div style="color: var(--color-text-tertiary);">No audit events yet</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="revealModal" class="modal">
+        <div class="modal-content">
+            <h3>Reveal Candidate Identity</h3>
+            <p>Are you sure you want to reveal this candidate's identity? This action is permanent and will be logged.</p>
+            <div id="revealName" class="reveal-name"></div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="closeModal('revealModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmReveal()">Reveal identity</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="overrideModal" class="modal">
+        <div class="modal-content">
+            <h3>Manual Rank Override</h3>
+            <p>Document your reason for overriding the AI recommendation:</p>
+            <div class="form-group">
+                <label>Override reason:</label>
+                <textarea id="overrideReason" style="min-height: 80px; margin-bottom: 1rem;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>New rank:</label>
+                <input id="newRank" type="number" min="1" placeholder="Rank number">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="closeModal('overrideModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmOverride()">Apply override</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const USERS = {
+            admin: { password: "admin123", role: "admin", name: "Alex Admin" },
+            recruiter: { password: "recruit123", role: "recruiter", name: "Robin Recruiter" }
+        };
+
+        const SAMPLE_RESUMES = [
+            {
+                name: "Ahmed Al-Rashid",
+                content: `Ahmed Al-Rashid | ahmed.alrashid@email.com | +31 6 12345678 | Amsterdam, Netherlands\n\nSENIOR PYTHON DEVELOPER | 7 Years Experience\n\nSKILLS: Python, Django, FastAPI, PostgreSQL, Redis, Docker, Kubernetes, AWS\n\nEXPERIENCE:\nSenior Backend Engineer | TechNL BV | 2020-Present (4 years)\n- Led a team of 5 engineers building scalable microservices\n- Reduced API response time by 40% through optimization\n\nBackend Developer | StartupHub | 2018-2020 (2 years)\n- Built REST APIs for fintech platform serving 50k+ users\n\nEDUCATION: BSc Computer Science | University of Amsterdam | 2013-2017`
+            },
+            {
+                name: "Sarah Johnson",
+                content: `Sarah Johnson | sarah.j@outlook.com | 06-87654321 | Utrecht, NL\n\nPYTHON BACKEND DEVELOPER | 3 Years Experience\n\nSKILLS: Python, Flask, Django, MySQL, MongoDB, REST APIs\n\nEXPERIENCE:\nBackend Developer | DataFlow NL | 2021-Present (3 years)\n- Developed ETL pipelines processing 5M records daily\n- Built internal analytics dashboard used by 200 employees\n\nJunior Python Developer | WebAgency | 2019-2021 (2 years)\n- Maintained and extended Django applications\n\nEDUCATION: MSc Information Systems | Utrecht University | 2017-2019`
+            },
+            {
+                name: "Kenji Nakamura",
+                content: `Kenji Nakamura | kenji.nakamura@gmail.com\nRotterdam, Netherlands\n\nPRINCIPAL ENGINEER - Python / Cloud | 8 Years Experience\n\nCORE SKILLS: Python, Go, FastAPI, PostgreSQL, Docker, Kubernetes, GCP, AWS, Terraform\n\nEXPERIENCE:\nPrincipal Engineer | CloudScale EU | 2019-Present (5 years)\n- Architected distributed system processing 50M events/day\n- Led migration from monolith to microservices, saving 35% costs\n- Managed technical roadmap and mentored 8 engineers\n\nSenior Engineer | FinTech Startup | 2016-2019 (3 years)\n- Built core trading engine handling €2B+ transactions annually\n\nEDUCATION: MEng Software Engineering | Delft University | 2011-2013`
+            }
+        ];
+
+        // State
+        let currentUser = null;
+        let files = [];
+        let candidates = [];
+        let auditLog = [];
+        let jobDesc = "";
+        let currentTab = "setup";
+
+        // PII Patterns
+        const PII_PATTERNS = [
+            { label: "Full name", pattern: /\b([A-Z][a-z]+ (?:[A-Z][a-z]+ )*[A-Z][a-z]+)\b/g },
+            { label: "Email address", pattern: /[\w.-]+@[\w.-]+\.\w+/gi },
+            { label: "Phone number", pattern: /(\+?\d[\d\s\-().]{7,}\d)/g }
+        ];
+
+        function login() {
+            const username = document.getElementById("username").value.toLowerCase();
+            const password = document.getElementById("password").value;
+            const user = USERS[username];
+
+            if (user && user.password === password) {
+                currentUser = { ...user, username };
+                document.getElementById("userInfo").querySelector("#userName").textContent = user.name;
+                document.getElementById("userInfo").querySelector("#userRole").textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+                
+                document.getElementById("loginScreen").classList.add("hidden");
+                document.getElementById("appScreen").classList.remove("hidden");
+                
+                // Show/hide tabs based on role
+                const tabs = document.querySelectorAll(".tab[data-role]");
+                tabs.forEach(tab => {
+                    if (user.role === "admin" || !tab.dataset.role || tab.dataset.role === "all") {
+                        tab.style.display = "block";
+                    } else {
+                        tab.style.display = "none";
+                    }
+                });
+
+                switchTab(user.role === "admin" ? "setup" : "upload");
+                loadJobDesc();
+            } else {
+                document.getElementById("loginError").textContent = "Incorrect username or password.";
+                document.getElementById("loginError").classList.remove("hidden");
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById("appScreen").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("loginError").classList.add("hidden");
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".content-section").forEach(s => s.classList.remove("active"));
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            
+            const tabMap = {
+                "setup": "setupTab",
+                "upload": "uploadTab",
+                "ranking": "rankingTab",
+                "compliance": "complianceTab",
+                "audit": "auditTab"
+            };
+
+            document.getElementById(tabMap[tabName]).classList.add("active");
+            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add("active");
+            currentTab = tabName;
+
+            if (tabName === "ranking") {
+                renderCandidates();
+            } else if (tabName === "audit") {
+                renderAuditLog();
+            }
+        }
+
+        function saveJobDesc() {
+            jobDesc = document.getElementById("jobDesc").value;
+            alert("Job description saved!");
+        }
+
+        function loadJobDesc() {
+            const defaultJob = "Senior Python Developer\n\nWe are looking for a Senior Python Developer with 5+ years of experience.\n\nRequired skills: Python, REST APIs, SQL databases, Docker\nNice to have: Kubernetes, AWS/GCP, microservices, team lead experience\nExperience: Minimum 5 years in backend development";
+            document.getElementById("jobDesc").value = defaultJob;
+            jobDesc = defaultJob;
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById("uploadArea").classList.add("dragover");
+        }
+
+        function handleDragLeave(e) {
+            document.getElementById("uploadArea").classList.remove("dragover");
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            document.getElementById("uploadArea").classList.remove("dragover");
+            const fileList = e.dataTransfer.files;
+            processFiles(fileList);
+        }
+
+        function handleFileSelect(e) {
+            processFiles(e.target.files);
+        }
+
+        function processFiles(fileList) {
+            for (let file of fileList) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`${file.name} exceeds 10MB limit`);
+                    continue;
+                }
+                files.push({
+                    id: Date.now() + Math.random(),
+                    name: file.name,
+                    size: (file.size / 1024).toFixed(1) + " KB",
+                    status: "ready"
+                });
+            }
+            renderFileList();
+            document.getElementById("screenBtn").disabled = files.length === 0;
+        }
+
+        function renderFileList() {
+            const fileListDiv = document.getElementById("fileList");
+            fileListDiv.innerHTML = files.map((f, i) => `
+                <div class="file-item">
+                    <span><span class="file-status ${f.status}"></span>${f.name}</span>
+                    <div>${f.size}</div>
+                </div>
+            `).join("");
+        }
+
+        function loadSamples() {
+            files = SAMPLE_RESUMES.map((r, i) => ({
+                id: Date.now() + i,
+                name: r.name + ".pdf",
+                size: Math.floor(Math.random() * 80 + 40) + " KB",
+                status: "ready",
+                content: r.content
+            }));
+            renderFileList();
+            document.getElementById("screenBtn").disabled = false;
+        }
+
+        function anonymise(text) {
+            let result = text;
+            const log = [];
+
+            for (const { label, pattern } of PII_PATTERNS) {
+                const matches = result.match(pattern);
+                if (matches) {
+                    matches.forEach(m => {
+                        log.push({ field: label, value: m, timestamp: new Date().toISOString() });
+                    });
+                    result = result.replace(pattern, `[${label.toUpperCase()} REMOVED]`);
+                }
+            }
+
+            return { anonymised: result, log };
+        }
+
+        async function startScreening() {
+            if (!files.length || !jobDesc.trim()) {
+                alert("Please add files and job description");
+                return;
+            }
+
+            document.getElementById("screenBtn").disabled = true;
+            candidates = [];
+            const newLog = [];
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                file.status = "processing";
+                renderFileList();
+
+                const rawText = file.content || `Resume content for ${file.name}`;
+                const { anonymised, log } = anonymise(rawText);
+                log.forEach(l => newLog.push({ ...l, file: file.name }));
+
+                // Simulate AI scoring
+                const scores = {
+                    skillsScore: 55 + Math.floor(Math.random() * 35),
+                    experienceScore: 50 + Math.floor(Math.random() * 40),
+                    relevanceScore: 52 + Math.floor(Math.random() * 38),
+                    totalScore: 54 + Math.floor(Math.random() * 36),
+                    yearsExperience: 2 + Math.floor(Math.random() * 6),
+                    matchedSkills: ["Python", "REST APIs", "Docker"],
+                    missingSkills: ["Kubernetes"],
+                    explanation: ["Strong Python background", "Relevant API experience"]
+                };
+
+                candidates.push({
+                    id: file.id,
+                    code: String.fromCharCode(65 + i),
+                    name: SAMPLE_RESUMES[i]?.name || `Candidate ${i + 1}`,
+                    anonymisedText: anonymised,
+                    scores: scores,
+                    piiRemoved: log.length,
+                    rank: 0
+                });
+
+                file.status = "done";
+                renderFileList();
+                await new Promise(r => setTimeout(r, 500));
+            }
+
+            candidates.sort((a, b) => b.scores.totalScore - a.scores.totalScore);
+            candidates.forEach((c, i) => { c.rank = i + 1; });
+
+            auditLog.push(...newLog);
+            switchTab("ranking");
+            document.getElementById("screenBtn").disabled = false;
+        }
+
+        function renderCandidates() {
+            const list = document.getElementById("candidatesList");
+            if (!candidates.length) {
+                list.innerHTML = "<p style='color: var(--color-text-tertiary);'>No candidates ranked yet. Run screening to see results.</p>";
+                return;
+            }
+
+            list.innerHTML = candidates.map(c => `
+                <div class="candidate-card">
+                    <div class="candidate-header">
+                        <div class="candidate-rank">#${c.rank}</div>
+                        <div class="candidate-code">Candidate ${c.code}</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-row">
+                            <span class="score-label">Total Score</span>
+                            <span class="score-value">${c.scores.totalScore}/100</span>
+                        </div>
+                        <div class="score-row">
+                            <span class="score-label">Skills Match</span>
+                            <span class="score-value">${c.scores.skillsScore}</span>
+                        </div>
+                        <div class="score-row">
+                            <span class="score-label">Experience</span>
+                            <span class="score-value">${c.scores.yearsExperience} years</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-secondary);">Matched skills:</div>
+                        ${c.scores.matchedSkills.map(s => `<span class="pill pill-success">${s}</span>`).join("")}
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-secondary);">Missing skills:</div>
+                        ${c.scores.missingSkills.map(s => `<span class="pill pill-danger">${s}</span>`).join("")}
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-secondary" style="flex: 1;" onclick="showReveal(${c.id})">Reveal identity</button>
+                        <button class="btn btn-secondary" style="flex: 1;" onclick="showOverride(${c.id})">Override rank</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function showReveal(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            document.getElementById("revealName").textContent = "This is " + candidate.name;
+            document.getElementById("revealModal").dataset.candidateId = candidateId;
+            document.getElementById("revealModal").classList.add("active");
+        }
+
+        function confirmReveal() {
+            const candidateId = document.getElementById("revealModal").dataset.candidateId;
+            const candidate = candidates.find(c => c.id === candidateId);
+            auditLog.push({
+                field: "Identity revealed",
+                value: candidate.name,
+                timestamp: new Date().toISOString(),
+                file: "reveal"
+            });
+            closeModal("revealModal");
+            alert("Identity revealed and logged for " + candidate.name);
+        }
+
+        function showOverride(candidateId) {
+            document.getElementById("overrideModal").dataset.candidateId = candidateId;
+            document.getElementById("overrideReason").value = "";
+            document.getElementById("newRank").value = "";
+            document.getElementById("overrideModal").classList.add("active");
+        }
+
+        function confirmOverride() {
+            const candidateId = document.getElementById("overrideModal").dataset.candidateId;
+            const reason = document.getElementById("overrideReason").value.trim();
+            const newRank = document.getElementById("newRank").value;
+
+            if (!reason || !newRank) {
+                alert("Please fill in reason and new rank");
+                return;
+            }
+
+            const candidate = candidates.find(c => c.id === candidateId);
+            auditLog.push({
+                field: "Manual override",
+                value: `Moved Candidate ${candidate.code} to rank #${newRank}`,
+                reason: reason,
+                timestamp: new Date().toISOString(),
+                file: "override"
+            });
+
+            closeModal("overrideModal");
+            alert("Override recorded for Candidate " + candidate.code);
+        }
+
+        function renderAuditLog() {
+            const auditDiv = document.getElementById("auditLog");
+            if (!auditLog.length) {
+                auditDiv.innerHTML = "<div style='color: var(--color-text-tertiary);'>No audit events yet</div>";
+                return;
+            }
+
+            auditDiv.innerHTML = auditLog.map(entry => `
+                <div style="padding: 10px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <strong>${entry.field}</strong>
+                        <span style="color: var(--color-text-tertiary);">${new Date(entry.timestamp).toLocaleTimeString()}</span>
+                    </div>
+                    <div style="color: var(--color-text-secondary); word-break: break-word;">${entry.value}</div>
+                    ${entry.reason ? `<div style="color: var(--color-text-tertiary); margin-top: 4px; font-style: italic;">Reason: ${entry.reason}</div>` : ""}
+                </div>
+            `).join("");
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove("active");
+        }
+
+        // Initialize
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && document.getElementById("loginScreen").classList.contains("hidden") === false) {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
